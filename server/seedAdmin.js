@@ -22,7 +22,15 @@ const db = admin.firestore();
 
 async function seedAdmin() {
     const adminEmail = 'admin@cybersafehub.com';
-    const adminPassword = 'admin123';
+    const adminPassword = process.env.ADMIN_PASSWORD;
+
+    if (!adminPassword) {
+
+        console.error("ADMIN_PASSWORD is missing from .env");
+
+        process.exit(1);
+
+    }
     let userRecord;
 
     try {
